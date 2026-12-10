@@ -69,14 +69,14 @@ function preCache(request)
     log(string.format("%0.2fs to parse assets", os.clock() - start))
     buildLibrary()
     library_built = true
+    cacheFile("code/ships/ship.lua")
+    cacheFile("code/geometry/ranges.lua")
+    cacheFile("code/geometry/feature.xml")
     cacheAll(ASSETS)
     Wait.condition(function() CONNECTIONS = {} log("Downloads done") end, checkConnections)
 end
 
 function cacheAll(input)
-    cacheFile("code/ships/ship.lua")
-    cacheFile("code/geometry/ranges.lua")
-    cacheFile("code/geometry/feature.xml")
     for key, value in pairs(input) do
         if type(value) == "table" then
             if value.gtype == "ship" or value.gtype == "auxiliary" then
