@@ -4,8 +4,10 @@ ASSET_ROOT = Global.getVar("ASSET_ROOT")
 
 apps = {}
 
+spawnEnabled = false
+
 function onLoad()
-    Wait.condition(delayedStart, function() return Global.call("isDoneDownloading") end)
+    Wait.condition(delayedStart, function() return Global.getVar("library_built") end)
 end
 
 function delayedStart()
@@ -18,6 +20,7 @@ function delayedStart()
         end
     end
     self.UI.show("startPanel")
+    Wait.condition(function () spawnEnabled = true end, function () return Global.call("checkConnections") end)
     start()
 end
 

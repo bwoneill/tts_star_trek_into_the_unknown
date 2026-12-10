@@ -49,6 +49,24 @@ function initTaskForce()
     if not LIBRARY then
         LIBRARY = Global.getTable("LIBRARY")
     end
+    -- setup factions page
+    local index = 1
+    for name, faction in pairs(ASSETS.factions) do
+        if faction.playable then
+            local path = ASSET_ROOT .. "factions/" .. name .. "/logo.png"
+            self.UI.setAttributes(string.format("fLogo%i", index), {
+                image = path,
+                onClick = "selectFaction(" .. name .. ")",
+                tooltip = faction.displayName
+            })
+            self.UI.setAttributes(string.format("faction%i", index),{
+                active = true,
+                tooltip = faction.displayName
+            })
+            index = index + 1
+        end
+    end
+    -- generate horizontal and vertical layouts
     local vcsXml = [[<GridLayout id = "vGridLayout" cellSize = "400 300" spacing = "10 10" colors = "Black">]]
     local hcsXml = [[<GridLayout id = "hGridLayout" cellSize = "800 300" spacing = "5 5" colors = "Black">]]
     for i, value in pairs(LIBRARY) do
@@ -74,28 +92,14 @@ function initTaskForce()
     _, stop = string.find(xml, [[</GridLayout>]], start)
     xml = string.sub(xml, 1, start -1) .. hcsXml .. string.sub(xml, stop + 1)
     self.UI.setXml(xml)
+    -- wait to enable spawning
+    Wait.condition(function () self.UI.setAttribute("taskForceSpawn", "interactable", true) end, function () return spawnEnabled end)
 end
 
 -- Faction Selection
 
 function taskForce(player, value, id)
     build = {equipment = {}}
-    local index = 1
-    for name, faction in pairs(ASSETS.factions) do
-        if faction.playable then
-            local path = ASSET_ROOT .. "factions/" .. name .. "/logo.png"
-            self.UI.setAttributes(string.format("fLogo%i", index), {
-                image = path,
-                onClick = "selectFaction(" .. name .. ")",
-                tooltip = faction.displayName
-            })
-            self.UI.setAttributes(string.format("faction%i", index),{
-                active = true,
-                tooltip = faction.displayName
-            })
-            index = index + 1
-        end
-    end
     self.UI.show("taskForce")
 end
 

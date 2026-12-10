@@ -10,6 +10,8 @@ layoutURLs = {
     empty = "empty.png", draw = "draw_system_borders.png", clear = "clear_system_borders.png"
 }
 
+mapsInitialized = false
+
 function maps()
     if not mapsInitialized then
         for i, url in ipairs(mapURLs) do
@@ -19,7 +21,7 @@ function maps()
             }
             self.UI.setAttributes("map" .. i, attributes)
         end
-        self.UI.setAttribute("mapsPanel", "height", 360 * math.ceil(#mapURLs / 3))
+        self.UI.setAttribute("mapsPanel", "height", 360 * math.ceil(#mapURLs / 3) - 10)
         mapsInitialized = true
     end
     self.UI.setAttribute("maps", "active", true)
@@ -49,6 +51,7 @@ function locateBoard()
 end
 
 function loadMap(player, value, id)
+    log("Setting new map")
     local i = tonumber(value)
     if i > 0 and i <= #mapURLs then
         local board = locateBoard()
@@ -65,14 +68,16 @@ function closeMaps(player, value, id)
     self.UI.setAttribute("maps", "active", false)
 end
 
+layoutIntialized = false
+
 function layout(player, value, id)
     if not layoutInitialized then
-        for id, url in pairs(layoutURLs) do
+        for i, url in pairs(layoutURLs) do
             local attributes = {
                 image = ASSET_ROOT .. "ui/PADD/layout/" .. url,
-                onClick = "setLayout(" .. id .. ")"
+                onClick = "setLayout(" .. i .. ")"
             }
-            self.UI.setAttributes(id, attributes)
+            self.UI.setAttributes(i, attributes)
         end
         layoutIntialized = true
     end

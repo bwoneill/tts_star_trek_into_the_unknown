@@ -9,9 +9,13 @@ complication_types = {"battle", "intrigue", "mystery", "politics", "study", "thr
 ROOT = "https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.1/"
 ASSET_ROOT =  ROOT .. "assets/"
 CODE_ROOT = ROOT .. "code/"
+
+-- Global variables
+
 FILE_CACHE = {}
 LIBRARY = {}
-connections = {}
+CONNECTIONS = {}
+library_built = false
 
 --[[ Lua code. See documentation: https://api.tabletopsimulator.com/ --]]
 
@@ -19,7 +23,7 @@ connections = {}
 function onLoad()
     --[[ print('onLoad!') --]]
     local start = os.clock()
-    table.insert(connections, WebRequest.get(ROOT .. "assets/assets.json", preCache))
+    table.insert(CONNECTIONS, WebRequest.get(ROOT .. "assets/assets.json", preCache))
 end
 
 --[[ The onUpdate event is called once per frame. --]]
@@ -64,8 +68,9 @@ function preCache(request)
     end
     log(string.format("%0.2fs to parse assets", os.clock() - start))
     buildLibrary()
+    library_built = true
     cacheAll(ASSETS)
-    Wait.condition(function() connections = {} log("Downloads done") end, checkConnections)
+    Wait.condition(function() CONNECTIONS = {} log("Downloads done") end, checkConnections)
 end
 
 function cacheAll(input)
@@ -90,7 +95,7 @@ end
 function cacheFile(url)
     if not FILE_CACHE[url] then
         FILE_CACHE[url] = "downloading"
-        table.insert(connections, WebRequest.get(ROOT .. url, updateCache))
+        table.insert(CONNECTIONS, WebRequest.get(ROOT .. url, updateCache))
     end
 end
 
@@ -106,16 +111,16 @@ function updateCache(request)
 end
 
 function checkConnections()
-    for i, request in ipairs(connections) do
+    for i, request in ipairs(CONNECTIONS) do
         if request.is_done or request.is_error then
-            table.remove(connections, i)
+            table.remove(CONNECTIONS, i)
         end
     end
     return isDoneDownloading()
 end
 
 function isDoneDownloading()
-    return #connections < 1
+    return #CONNECTIONS < 1
 end
 
 -- Game functions

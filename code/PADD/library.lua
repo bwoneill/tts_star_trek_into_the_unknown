@@ -75,7 +75,7 @@ function displayResult(player, value, id)
                 end
             end
         end
-        self.UI.setAttribute("librarySpawn", "interactable", selected.spawnable or false)
+        self.UI.setAttribute("librarySpawn", "interactable", spawnEnabled and selected.spawnable or false)
     end
 
 end

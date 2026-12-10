@@ -75,7 +75,7 @@
         <Button class = "back" onClick = "close(fleetStaging)"/>
         <Button class = "export"/>
         <Button class = "import"/>
-        <Button class = "spawn"/>
+        <Button class = "spawn" id = "taskForceSpawn" interactable = "false"/>
         <VerticalScrollView class = "TFVS">
             <Panel height = "1960" width = "1000" id = "fleetPanel">
                 <TableLayout>
