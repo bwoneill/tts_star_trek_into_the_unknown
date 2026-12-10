@@ -1,4 +1,17 @@
-require("utilities/classes")
+require("utilities.classes")
+
+-- Constants: DO NOT MODIFY
+
+zoneGUIDS = {overture = "737129", situation = "da2ad6", complication = "5860dd"}
+
+complication_types = {"battle", "intrigue", "mystery", "politics", "study", "threat"}
+
+ROOT = "https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.1/"
+ASSET_ROOT =  ROOT .. "assets/"
+CODE_ROOT = ROOT .. "code/"
+FILE_CACHE = {}
+LIBRARY = {}
+connections = {}
 
 --[[ Lua code. See documentation: https://api.tabletopsimulator.com/ --]]
 
@@ -6,18 +19,7 @@ require("utilities/classes")
 function onLoad()
     --[[ print('onLoad!') --]]
     local start = os.clock()
-    WebRequest.get(ROOT .. "assets/assets.json", preCache)
-    -- local text = getFile("assets/assets.json")
-    -- text = string.gsub(text, "ROOT", ROOT)
-    -- text = string.gsub(text, "\\/", "/")
-    -- log(string.format("%0.2fs to download assets", os.clock() - start))
-    -- start = os.clock()
-    -- if not pcall(function () ASSETS = json.parse(text) end) then
-    --     log("json.parse failed, falling back to JSON.decode")
-    --     ASSETS = JSON.decode(text)
-    -- end
-    -- log(string.format("%0.2fs to parse assets", os.clock() - start))
-    -- buildLibrary()
+    table.insert(connections, WebRequest.get(ROOT .. "assets/assets.json", preCache))
 end
 
 --[[ The onUpdate event is called once per frame. --]]
@@ -44,17 +46,18 @@ function onObjectDrop(player_color, dropped_object)
     end
 end
 
+-- Networking
+
 function preCache(request)
-    local path = ROOT .. "assets/assets.json"
+    local path = request.url:gsub(ROOT, "")
     if request.is_error or request.text == "404: Not Found" then
         log("Error downloading " .. path)
     else
         FILE_CACHE[path] = request.text
     end
-    text = request.text
-    text = string.gsub(text, "ROOT", ROOT)
+    local text = string.gsub(request.text, "ROOT", ROOT)
     text = string.gsub(text, "\\/", "/")
-    start = os.clock()
+    local start = os.clock()
     if not pcall(function () ASSETS = json.parse(text) end) then
         log("json.parse failed, falling back to JSON.decode")
         ASSETS = JSON.decode(text)
@@ -62,23 +65,22 @@ function preCache(request)
     log(string.format("%0.2fs to parse assets", os.clock() - start))
     buildLibrary()
     cacheAll(ASSETS)
-    -- for url in ASSETS
-    --   download and cache result
+    Wait.condition(function() connections = {} log("Downloads done") end, checkConnections)
 end
 
 function cacheAll(input)
-    cacheFile(CODE_ROOT .. "/ships/ship.lua")
-    cacheFile(CODE_ROOT .. "code/geometry/ranges.lua")
-    cacheFile(CODE_ROOT .. "code/geometry/feature.xml")
+    cacheFile("code/ships/ship.lua")
+    cacheFile("code/geometry/ranges.lua")
+    cacheFile("code/geometry/feature.xml")
     for key, value in pairs(input) do
         if type(value) == "table" then
-            if value.gtype == "Ship" or value.gtype == "Auxiliary" then
+            if value.gtype == "ship" or value.gtype == "auxiliary" then
                 local path = "assets/factions/" .. value.faction .. "/ships/" .. value.short .. "/" .. value.short .. ".xml"
                 cacheFile(path)
             end
             cacheAll(value)
         elseif type(value) == "string" then
-            if value:match("^http.+xml$") or value:match("^http.+lua$") then
+            if value:match("xml$") or value:match("lua$") then
                 cacheFile(value)
             end
         end
@@ -86,20 +88,37 @@ function cacheAll(input)
 end
 
 function cacheFile(url)
-    if not FILE_CACHE[value] then
-        FILE_CACHE[value] = "downloading"
-        WebRequest.get(url,
-            function (request)
-                if request.is_error then 
-                    FILE_CACHE[request.url] = nil
-                    log("Unable to download " .. request.url)
-                else
-                    FILE_CACHE[request.url] = request.text
-                end
-            end
-        )
+    if not FILE_CACHE[url] then
+        FILE_CACHE[url] = "downloading"
+        table.insert(connections, WebRequest.get(ROOT .. url, updateCache))
     end
 end
+
+function updateCache(request)
+    local url = request.url:gsub(ROOT, "")
+    if request.is_error then
+        FILE_CACHE[url] = nil
+        log("Unable to download " .. url)
+    else
+        -- log(url .. " downloaded")
+        FILE_CACHE[url] = request.text
+    end
+end
+
+function checkConnections()
+    for i, request in ipairs(connections) do
+        if request.is_done or request.is_error then
+            table.remove(connections, i)
+        end
+    end
+    return isDoneDownloading()
+end
+
+function isDoneDownloading()
+    return #connections < 1
+end
+
+-- Game functions
 
 function missionSetup(type, object)
     if type == "overture" then
@@ -203,19 +222,6 @@ function overlap(l1, l2)
     end
     return result
 end
-
--- Constants: DO NOT MODIFY
-
-zoneGUIDS = {overture = "737129", situation = "da2ad6", complication = "5860dd"}
-
-complication_types = {"battle", "intrigue", "mystery", "politics", "study", "threat"}
-
-ROOT = "https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.1/"
-ASSET_ROOT =  ROOT .. "assets/"
-CODE_ROOT = ROOT .. "code/"
-FILE_CACHE = {}
-LIBRARY = {}
-
 
 function spawnMissionDecks()
     local objs = getObjectsWithAnyTags({"overture", "situation", "complication"})

@@ -5,6 +5,11 @@ ASSET_ROOT = Global.getVar("ASSET_ROOT")
 apps = {}
 
 function onLoad()
+    Wait.condition(delayedStart, function() return Global.call("isDoneDownloading") end)
+end
+
+function delayedStart()
+    log("Starting PADD")
     ASSETS = Global.getTable("ASSETS")
     LIBRARY = Global.getTable("LIBRARY")
     for name, app in pairs(apps) do
