@@ -1,0 +1,135 @@
+{
+  "GUID": "6c2785",
+  "Name": "Custom_Tile",
+  "Transform": {
+    "posX": 3.448367e-7,
+    "posY": 0.9612171,
+    "posZ": -28.8163948,
+    "rotX": 6.86830361e-8,
+    "rotY": 180.0156,
+    "rotZ": 4.34228227e-8,
+    "scaleX": 6.86252832,
+    "scaleY": 1,
+    "scaleZ": 6.86252832
+  },
+  "Nickname": "Mission Log",
+  "Description": "",
+  "GMNotes": "",
+  "AltLookAngle": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "ColorDiffuse": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+  },
+  "LayoutGroupSortIndex": 0,
+  "Value": 0,
+  "Locked": true,
+  "Grid": true,
+  "Snap": true,
+  "IgnoreFoW": false,
+  "MeasureMovement": false,
+  "DragSelectable": true,
+  "Autoraise": true,
+  "Sticky": true,
+  "Tooltip": true,
+  "GridProjection": false,
+  "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
+  "Hands": false,
+  "CustomImage": {
+    "ImageURL": "https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.0/assets/misc/mission_log.png",
+    "ImageSecondaryURL": "",
+    "ImageScalar": 1,
+    "WidthScale": 0,
+    "CustomTile": {
+      "Type": 0,
+      "Thickness": 0.01,
+      "Stackable": false,
+      "Stretch": true
+    }
+  },
+  "LuaScript": "",
+  "LuaScriptState": "",
+  "XmlUI": "<Button onClick = \"Global/spawnMissionDecks\" height = \"16\" width = \"47\" position = \"-9 27 -2\"\n    rotation = \"0 0 180\" resizeTextForBestFit = \"True\"\n    image = \"https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.1/assets/ui/Mission_Log/button_1.png\"/>\n\n<Button onClick = \"\" height = \"16\" width = \"47\" position = \"-9 43 -2\"\n    rotation = \"0 0 180\" resizeTextForBestFit = \"True\"\n    image = \"https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.1/assets/ui/Mission_Log/button_2.png\"/>\n\n<Button onClick = \"\" height = \"16\" width = \"47\" position = \"-9 59 -2\"\n    rotation = \"0 0 180\" resizeTextForBestFit = \"True\"\n    image = \"https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.1/assets/ui/Mission_Log/button_3.png\"/>\n\n<Button onClick = \"\" height = \"16\" width = \"47\" position = \"-9 75 -2\"\n    rotation = \"0 0 180\" resizeTextForBestFit = \"True\"\n    image = \"https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.1/assets/ui/Mission_Log/button_4.png\"/>",
+  "AttachedSnapPoints": [
+    {
+      "Position": {
+        "x": 1.43969,
+        "y": 0.100000195,
+        "z": -0.237784311
+      },
+      "Rotation": {
+        "x": -6.86949e-8,
+        "y": 359.9844,
+        "z": -4.340413e-8
+      },
+      "Tags": [
+        "Overture"
+      ]
+    },
+    {
+      "Position": {
+        "x": 0.241166234,
+        "y": 0.1000002,
+        "z": -0.2381106
+      },
+      "Rotation": {
+        "x": -6.86949e-8,
+        "y": 359.9844,
+        "z": -4.340413e-8
+      },
+      "Tags": [
+        "Situation"
+      ]
+    },
+    {
+      "Position": {
+        "x": 0.8326896,
+        "y": 0.1000002,
+        "z": 0.5115169
+      },
+      "Rotation": {
+        "x": -6.86949e-8,
+        "y": 359.9844,
+        "z": -4.340413e-8
+      },
+      "Tags": [
+        "Complication"
+      ]
+    },
+    {
+      "Position": {
+        "x": -1.047158,
+        "y": 0.10000021,
+        "z": 0.168995649
+      },
+      "Rotation": {
+        "x": -4.34040963e-8,
+        "y": 269.984344,
+        "z": 6.869484e-8
+      },
+      "Tags": [
+        "Complication"
+      ]
+    },
+    {
+      "Position": {
+        "x": -1.77173686,
+        "y": 0.10000021,
+        "z": 0.176888019
+      },
+      "Rotation": {
+        "x": 4.340406e-8,
+        "y": 89.98437,
+        "z": -6.869491e-8
+      },
+      "Tags": [
+        "Complication"
+      ]
+    }
+  ]
+}

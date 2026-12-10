@@ -20,6 +20,7 @@ function onLoad()
     --[[ print('onLoad!') --]]
     local start = os.clock()
     table.insert(connections, WebRequest.get(ROOT .. "assets/assets.json", preCache))
+    -- test
 end
 
 --[[ The onUpdate event is called once per frame. --]]

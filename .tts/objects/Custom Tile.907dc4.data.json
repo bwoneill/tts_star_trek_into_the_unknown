@@ -1,0 +1,65 @@
+{
+  "GUID": "907dc4",
+  "Name": "Custom_Tile",
+  "Transform": {
+    "posX": 6.42330633e-12,
+    "posY": 0.8700001,
+    "posZ": 2.89373039e-11,
+    "rotX": 1.68323666e-8,
+    "rotY": 179.997269,
+    "rotZ": 1.12696696e-7,
+    "scaleX": 18,
+    "scaleY": 1,
+    "scaleZ": 18
+  },
+  "Nickname": "",
+  "Description": "",
+  "GMNotes": "",
+  "AltLookAngle": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "ColorDiffuse": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+  },
+  "Tags": [
+    "Board"
+  ],
+  "LayoutGroupSortIndex": 0,
+  "Value": 0,
+  "Locked": true,
+  "Grid": true,
+  "Snap": true,
+  "IgnoreFoW": false,
+  "MeasureMovement": false,
+  "DragSelectable": true,
+  "Autoraise": true,
+  "Sticky": true,
+  "Tooltip": true,
+  "GridProjection": false,
+  "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
+  "Hands": false,
+  "CustomImage": {
+    "ImageURL": "https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.0/assets/maps/grid_empty.png",
+    "ImageSecondaryURL": "",
+    "ImageScalar": 1,
+    "WidthScale": 0,
+    "CustomTile": {
+      "Type": 0,
+      "Thickness": 0.1,
+      "Stackable": false,
+      "Stretch": false
+    }
+  },
+  "LuaScript": "self.interactable = false",
+  "LuaScriptState": "",
+  "LuaProject": {
+    "Format": "Default",
+    "Hash": "6a556817d89812a59f2e0d59a15683f6"
+  },
+  "XmlUI": ""
+}

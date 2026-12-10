@@ -1,0 +1,73 @@
+{
+  "GUID": "5f1a7b",
+  "Name": "Custom_Model",
+  "Transform": {
+    "posX": 49.2499847,
+    "posY": 0.8549739,
+    "posZ": -0.0000256341318,
+    "rotX": -7.19214865e-9,
+    "rotY": 270.008972,
+    "rotZ": -9.085998e-10,
+    "scaleX": 1,
+    "scaleY": 1,
+    "scaleZ": 1
+  },
+  "Nickname": "PADD",
+  "Description": "",
+  "GMNotes": "",
+  "AltLookAngle": {
+    "x": 0,
+    "y": 180,
+    "z": 0
+  },
+  "ColorDiffuse": {
+    "r": 1,
+    "g": 1,
+    "b": 1
+  },
+  "LayoutGroupSortIndex": 0,
+  "Value": 0,
+  "Locked": true,
+  "Grid": true,
+  "Snap": true,
+  "IgnoreFoW": false,
+  "MeasureMovement": false,
+  "DragSelectable": true,
+  "Autoraise": true,
+  "Sticky": true,
+  "Tooltip": true,
+  "GridProjection": false,
+  "HideWhenFaceDown": false,
+  "HiddenSilhouette": false,
+  "Hands": false,
+  "CustomMesh": {
+    "MeshURL": "https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.0/assets/ui/PADD/PADD.obj",
+    "DiffuseURL": "https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.0/assets/ui/PADD/padd_skin.png",
+    "NormalURL": "",
+    "ColliderURL": "",
+    "Convex": true,
+    "MaterialIndex": 0,
+    "TypeIndex": 0,
+    "CustomShader": {
+      "SpecularColor": {
+        "r": 0.6745098,
+        "g": 0.68235296,
+        "b": 0.6901961
+      },
+      "SpecularIntensity": 0.1,
+      "SpecularSharpness": 7,
+      "FresnelStrength": 0.4
+    },
+    "CastShadows": true
+  },
+  "LuaScript": "require(\"utilities.classes\")\nrequire(\"PADD.core\")\nrequire(\"PADD.taskforce\")\nrequire(\"PADD.maps\")\nrequire(\"PADD.library\")",
+  "LuaScriptState": "",
+  "LuaProject": {
+    "Format": "Default",
+    "Hash": "cc9a62e6276187c0d577c42b7e442ffe",
+    "Files": {
+      "PADD/manifest": "return {\n    name = \"PADD\",\n    author = \"[HP] BWONeill\",\n    version = \"0.1\",\n}\n"
+    }
+  },
+  "XmlUI": "<Include src=\"PADD/defaults.xml\" />\n<Include src=\"PADD/core.xml\" />\n<Include src=\"PADD/taskForce.xml\" />\n<Include src=\"PADD/maps.xml\" />\n<Include src=\"PADD/library.xml\" />"
+}
