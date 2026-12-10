@@ -17,6 +17,7 @@ function delayedStart()
             app.init()
         end
     end
+    self.UI.show("startPanel")
     start()
 end
 
