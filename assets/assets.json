@@ -1463,8 +1463,8 @@
                 },
                 "Transform": {"scaleY": 1, "scaleX": 1, "scaleZ": 1}
             },
-            "XmlURL": "code\/\/tools\/wake_tracker.xml",
-            "ScriptURL": "code\/\/tools\/wake_tracker.lua"
+            "XmlURL": "code\/tools\/wake_tracker.xml",
+            "ScriptURL": "code\/tools\/wake_tracker.lua"
         }
     },
     "bases":  {
