@@ -15,9 +15,11 @@ mapsInitialized = false
 function maps()
     if not mapsInitialized then
         for i, url in ipairs(mapURLs) do
+            local name = url:gsub("_", " "):gsub("%..+", "")
             local attributes = {
                 image = ASSET_ROOT .. "maps/" .. url,
-                onClick = "loadMap(" .. i .. ")"
+                onClick = "loadMap(" .. i .. ")",
+                tooltip = name
             }
             self.UI.setAttributes("map" .. i, attributes)
         end
