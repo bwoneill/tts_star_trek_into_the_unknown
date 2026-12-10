@@ -49,7 +49,7 @@ function librarySearch(player, text, id)
         count = count + (match and 1 or 0)
     end
     self.UI.setAttribute("sr0", "active", count == 0)
-    self.UI.setAttribute("searchScrollPanel", "height", math.max(50 * count, 700))
+    self.UI.setAttribute("searchResults", "height", math.max(50 * count, 700))
     return results
 end
 
