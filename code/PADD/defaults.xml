@@ -6,7 +6,7 @@
     <Button class = "appButton" resizeTextForBestFit = "true" resizeTextMaxSize = "48"/>
     <!-- Faction selection -->
     <Image class = "fLogo" height = "330" width = "330"/>
-    <Panel class = "fLayout" active = "false" rectAlignment = "UpperLeft" outline = "White" height = "300"/>
+    <Panel class = "fLayout" active = "false" outline = "White" height = "300"/>
     <!-- Vertical card panel -->
     <Panel class = "vertPanel" height = "300" width = "400" color = "Black"/>
     <Image class = "vertFront" width = "200" height = "300" fillImageColor = "Black" offsetXY = "-100 0"/>

@@ -4,8 +4,8 @@
         <Text fontSize = "48" offsetXY = "0 375">Choose a Faction</Text>
         <Button class = "back" onClick = "close(taskForce)"/>
         <Button class = "import"/>
-        <VerticalScrollView class = "TFVS">
-            <GridLayout cellSize = "330 330" spacing = "10 10">
+        <VerticalScrollView class = "TFVS" rectAlignment = "UpperCenter">
+            <GridLayout cellSize = "330 330" spacing = "10 10" height = "700" rectAlignment = "UpperLeft">
                 <Panel class = "fLayout" id = "faction1">
                     <Image id = "fLogo1" class = "fLogo"/>
                 </Panel>
@@ -29,8 +29,8 @@
         <Button class = "import"/>
         <Button class = "export"/>
         <VerticalScrollView class = "TFVS">
-            <Panel height = "1560" width = "1000">
-                <TableLayout>
+            <Panel height = "1560" width = "1000" rectAlignment = "UpperCenter">
+                <TableLayout rectAlignment = "UpperCenter">
                     <Row class = "text"><Cell columnSpan = "3"><Text>Core Officers</Text></Cell></Row>
                     <Row preferredHeight = "300">
                         <Cell><Panel class = "offSel" color = "#6f1a26"><Image class = "offSel" id = "command"/></Panel></Cell>
@@ -76,9 +76,9 @@
         <Button class = "export"/>
         <Button class = "import"/>
         <Button class = "spawn" id = "taskForceSpawn" interactable = "false"/>
-        <VerticalScrollView class = "TFVS">
-            <Panel height = "1960" width = "1000" id = "fleetPanel">
-                <TableLayout>
+        <VerticalScrollView class = "TFVS" rectAlignment = "UpperCenter">
+            <Panel height = "1960" width = "1000" id = "fleetPanel" rectAlignment = "UpperCenter">
+                <TableLayout rectAlignment = "UpperCenter">
                     <Row class = "text"><Cell columnSpan = "3"><Text>Transfer Officers</Text></Cell></Row>
                     <Row preferredHeight = "300">
                         <Cell>
@@ -194,9 +194,9 @@
     <!-- Ship Selection Panel -->
     <Panel id = "selectShip" active = "false">
         <Button class = "back" onClick = "close(selectShip)"/>
-        <VerticalScrollView class = "TFVS">
-            <Panel id = "shipScrollPanel" height = "1960">
-                <GridLayout cellSize = "400 300" spacing = "5 5" colors = "Black">
+        <VerticalScrollView class = "TFVS" rectAlignment = "UpperCenter">
+            <Panel id = "shipScrollPanel" height = "1960" rectAlignment = "UpperCenter">
+                <GridLayout cellSize = "400 300" spacing = "5 5" colors = "Black" rectAlignment = "UpperCenter">
                     <Image class = "ship" id = "s1"/>
                     <Image class = "ship" id = "s2"/>
                     <Image class = "ship" id = "s3"/>
@@ -210,7 +210,7 @@
     <Panel id = "vertCardSelector" active = "false">
         <Button class = "back" id = "vcsBack" onClick = "close(vertCardSelector)"/>
         <VerticalScrollView class = "TFVS">
-            <Panel id = "vCardScrollPanel" height = "1960">
+            <Panel id = "vCardScrollPanel" height = "1960" rectAlignment = "UpperCenter">
                 <GridLayout id = "vGridLayout" cellSize = "400 300" spacing = "10 10" colors = "Black">
                     <Text>None</Text>
                 </GridLayout>
@@ -221,7 +221,7 @@
     <Panel id = "horCardSelector" active = "false">
         <Button class = "back" id = "hcsBack" onClick = "close(horCardSelector)"/>
         <VerticalScrollView class = "TFVS">
-            <Panel id = "hCardScrollPanel" height = "1960">
+            <Panel id = "hCardScrollPanel" height = "1960" rectAlignment = "UpperCenter">
                 <GridLayout id = "hGridLayout" cellSize = "800 300" spacing = "5 5" colors = "Black">
                     <Text>None</Text>
                 </GridLayout>

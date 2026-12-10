@@ -67,8 +67,8 @@ function initTaskForce()
         end
     end
     -- generate horizontal and vertical layouts
-    local vcsXml = [[<GridLayout id = "vGridLayout" cellSize = "400 300" spacing = "10 10" colors = "Black">]]
-    local hcsXml = [[<GridLayout id = "hGridLayout" cellSize = "800 300" spacing = "5 5" colors = "Black">]]
+    local vcsXml = [[<GridLayout id = "vGridLayout" cellSize = "400 300" spacing = "10 10" colors = "Black" rectAlignment = "UpperLeft">]]
+    local hcsXml = [[<GridLayout id = "hGridLayout" cellSize = "800 300" spacing = "5 5" colors = "Black" rectAlignment = "UpperLeft">]]
     for i, value in pairs(LIBRARY) do
         local obj = GameType:new(value)
         local images = obj:getImages()
@@ -177,7 +177,8 @@ function selectOff(player, value, id)
         self.UI.setAttribute(vcs, "active", available)
         count = count + (available and 1 or 0)
     end
-    self.UI.setAttributes("vCardScrollPanel", {height = 310 * math.ceil(count / 2) - 10})
+    self.UI.setAttribute("vCardScrollPanel", "height", 310 * math.ceil(count / 2) - 10)
+    self.UI.setAttribute("vGridLayout", "height", 310 * math.ceil(count / 2) - 10)
     self.UI.show("vertCardSelector")
 end
 
@@ -203,7 +204,9 @@ function selectDir(player, value, id)
         self.UI.setAttribute(hcs, "active", available)
         count = count + (available and 1 or 0)
     end
-    self.UI.setAttribute("directiveScrollPanel", "height", count * 305 - 5)
+    self.UI.setAttribute("hCardScrollPanel", "height", count * 305 - 5)
+    self.UI.setAttribute("hGridLayout", "height", count * 305 - 5)
+    log(count * 305 - 5)
     self.UI.show("horCardSelector")
 end
 
@@ -294,7 +297,9 @@ function selectEquip(player, value, id)
         self.UI.setAttribute(vcs, "active", available)
         count = count + (available and 1 or 0)
     end
-    self.UI.setAttributes("vCardScrollPanel", {height = 310 * math.ceil(count / 2) - 10})
+    self.UI.setAttribute("vCardScrollPanel", "height", 310 * math.ceil(count / 2) - 10)
+    self.UI.setAttribute("vGridLayout", "height", 310 * math.ceil(count / 2) - 10)
+    log(310 * math.ceil(count / 2) - 10)
     self.UI.show("vertCardSelector")
 end
 
@@ -337,7 +342,8 @@ function selectTitle(player, value, id)
         self.UI.setAttribute(vcs, "onClick", string.format("titleChoice(%s=%i)", "title" .. index, i))
         self.UI.setAttribute(vcs, "active", available)
     end
-    self.UI.setAttributes("vCardScrollPanel", {height = 310 * math.ceil(count / 2) -10})
+    self.UI.setAttribute("vCardScrollPanel", "height", 310 * math.ceil(count / 2) - 10)
+    self.UI.setAttribute("vGridLayout", "height", 310 * math.ceil(count / 2) - 10)
     self.UI.show("vertCardSelector")
 end
 
