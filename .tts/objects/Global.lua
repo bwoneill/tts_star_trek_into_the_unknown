@@ -20,7 +20,6 @@ function onLoad()
     --[[ print('onLoad!') --]]
     local start = os.clock()
     table.insert(connections, WebRequest.get(ROOT .. "assets/assets.json", preCache))
-    -- test
 end
 
 --[[ The onUpdate event is called once per frame. --]]
@@ -352,13 +351,6 @@ end
 function getFile(path)
     if not FILE_CACHE[path] then
         log("Missing file: " .. path)
-        -- local request = WebRequest.get(ROOT .. path)
-        -- repeat until request.is_done or request.is_error
-        -- if request.is_error or request.text == "404: Not Found" then
-        --     log("Error downloading " .. path)
-        -- else
-        --     FILE_CACHE[path] = request.text
-        -- end
     end
     return FILE_CACHE[path]
 end
