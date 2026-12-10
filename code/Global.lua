@@ -6,24 +6,25 @@ require("utilities/classes")
 function onLoad()
     --[[ print('onLoad!') --]]
     local start = os.clock()
-    local text = Global.call("getFile", "assets/assets.json")
-    text = string.gsub(text, "ROOT", ROOT)
-    text = string.gsub(text, "\\/", "/")
-    log(string.format("%0.2fs to download assets", os.clock() - start))
-    start = os.clock()
-    if not pcall(function () ASSETS = json.parse(text) end) then
-        log("json.parse failed, falling back to JSON.decode")
-        ASSETS = JSON.decode(text)
-    end
-    log(string.format("%0.2fs to parse assets", os.clock() - start))
-    buildLibrary()
+    WebRequest.get(ROOT .. "assets/assets.json", preCache)
+    -- local text = getFile("assets/assets.json")
+    -- text = string.gsub(text, "ROOT", ROOT)
+    -- text = string.gsub(text, "\\/", "/")
+    -- log(string.format("%0.2fs to download assets", os.clock() - start))
+    -- start = os.clock()
+    -- if not pcall(function () ASSETS = json.parse(text) end) then
+    --     log("json.parse failed, falling back to JSON.decode")
+    --     ASSETS = JSON.decode(text)
+    -- end
+    -- log(string.format("%0.2fs to parse assets", os.clock() - start))
+    -- buildLibrary()
 end
 
 --[[ The onUpdate event is called once per frame. --]]
 function onUpdate()
     --[[ print('onUpdate loop!') --]]
 end
- 
+
 function onObjectDrop(player_color, dropped_object)
     local type = isType(dropped_object, {"overture", "situation", "complication"})
     if type then
@@ -40,6 +41,63 @@ function onObjectDrop(player_color, dropped_object)
                 log("too many " .. type .. "s in zone")
             end
         end
+    end
+end
+
+function preCache(request)
+    local path = ROOT .. "assets/assets.json"
+    if request.is_error or request.text == "404: Not Found" then
+        log("Error downloading " .. path)
+    else
+        FILE_CACHE[path] = request.text
+    end
+    text = request.text
+    text = string.gsub(text, "ROOT", ROOT)
+    text = string.gsub(text, "\\/", "/")
+    start = os.clock()
+    if not pcall(function () ASSETS = json.parse(text) end) then
+        log("json.parse failed, falling back to JSON.decode")
+        ASSETS = JSON.decode(text)
+    end
+    log(string.format("%0.2fs to parse assets", os.clock() - start))
+    buildLibrary()
+    cacheAll(ASSETS)
+    -- for url in ASSETS
+    --   download and cache result
+end
+
+function cacheAll(input)
+    cacheFile(CODE_ROOT .. "/ships/ship.lua")
+    cacheFile(CODE_ROOT .. "code/geometry/ranges.lua")
+    cacheFile(CODE_ROOT .. "code/geometry/feature.xml")
+    for key, value in pairs(input) do
+        if type(value) == "table" then
+            if value.gtype == "Ship" or value.gtype == "Auxiliary" then
+                local path = "assets/factions/" .. value.faction .. "/ships/" .. value.short .. "/" .. value.short .. ".xml"
+                cacheFile(path)
+            end
+            cacheAll(value)
+        elseif type(value) == "string" then
+            if value:match("^http.+xml$") or value:match("^http.+lua$") then
+                cacheFile(value)
+            end
+        end
+    end
+end
+
+function cacheFile(url)
+    if not FILE_CACHE[value] then
+        FILE_CACHE[value] = "downloading"
+        WebRequest.get(url,
+            function (request)
+                if request.is_error then 
+                    FILE_CACHE[request.url] = nil
+                    log("Unable to download " .. request.url)
+                else
+                    FILE_CACHE[request.url] = request.text
+                end
+            end
+        )
     end
 end
 
@@ -286,13 +344,14 @@ end
 
 function getFile(path)
     if not FILE_CACHE[path] then
-        local request = WebRequest.get(ROOT .. path)
-        repeat until request.is_done
-        if request.is_error or request.text == "404: Not Found" then
-            log("Error downloading " .. path)
-        else
-            FILE_CACHE[path] = request.text
-        end
+        log("Missing file: " .. path)
+        -- local request = WebRequest.get(ROOT .. path)
+        -- repeat until request.is_done or request.is_error
+        -- if request.is_error or request.text == "404: Not Found" then
+        --     log("Error downloading " .. path)
+        -- else
+        --     FILE_CACHE[path] = request.text
+        -- end
     end
     return FILE_CACHE[path]
 end
