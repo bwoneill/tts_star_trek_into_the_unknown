@@ -491,6 +491,7 @@ function updateFlexPoints()
     for _, equip in pairs(build.equipment) do
         fp = fp + equip.n * equip.fp
     end
+    checkSway()
 end
 
 function updateSway()
@@ -502,6 +503,41 @@ function updateSway()
             end
         end
     end
+    checkSway()
+end
+
+function checkSway()
+    local valid = true
+    for f, value in pairs(sway) do
+        local ntOfficers = 0 -- number of transfered officers
+        for i = 1, 2 do
+            local transfer = build["option" .. i]
+            local isSelected = build["select" .. i]
+            if transfer and isSelected and transfer.factions[f] and not transfer.factions[build.faction] then
+                ntOfficers = ntOfficers + 1
+            end
+        end
+        local ntCaps = build.ship1 and build.ship1.faction == f and 1 or 0 -- number of transfered captial ships
+        local ntShips = 0 -- number of transfered non-capital ships
+        for i = 2, 3 do
+            local ship = build["ship" .. i]
+            ntShips = ntShips + (ship and ship.faction == f and 1 or 0)
+        end
+        if value >= 5 then
+            valid = valid and (ntCaps + ntShips <= 2)
+        elseif value == 4 then
+            valid = valid and (ntCaps + ntShips <= 1)
+        elseif value == 3 then
+            valid = valid and ((ntCaps <= 1 and ntShips < 1 and ntOfficers < 1) or (ntCaps < 1 and ntShips <=1 and ntOfficers <= 2))
+        elseif value == 2 then
+            valid = valid and ((ntCaps < 1 and ntShips <=1 and ntOfficers < 1) or (ntCaps < 1 and ntShips < 1 and ntOfficers <= 2))
+        elseif value == 1 then
+            valid = valid and (ntCaps < 1 and ntShips < 1 and ntOfficers <= 1)
+        else
+            valid = valid and (ntCaps < 1 and ntShips < 1 and ntOfficers < 1)
+        end
+    end
+    -- Do something to show if sway is valid
 end
 
 function logTransfer(player, value, id)
