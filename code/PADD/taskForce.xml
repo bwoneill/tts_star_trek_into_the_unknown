@@ -120,19 +120,19 @@
                     <Row preferredHeight = "300">
                         <Cell>
                             <Panel class = "title">
-                                <Image class = "titleSel" id = "title1"/>
+                                <Image class = "titleSel" id = "title1" active = "false"/>
                                 <Button class = "remove" active = "false" rectAlignment = "UpperCenter" offsetXY = "85 0" id = "tx1"/>
                             </Panel>
                         </Cell>
                         <Cell>
                             <Panel class = "title">
-                                <Image class = "titleSel" id = "title2"/>
+                                <Image class = "titleSel" id = "title2" active = "false"/>
                                 <Button class = "remove" active = "false" rectAlignment = "UpperCenter" offsetXY = "85 0" id = "tx2"/>
                             </Panel>
                         </Cell>
                         <Cell>
                             <Panel class = "title">
-                                <Image class = "titleSel" id = "title3"/>
+                                <Image class = "titleSel" id = "title3" active = "false"/>
                                 <Button class = "remove" active = "false" rectAlignment = "UpperCenter" offsetXY = "85 0" id = "tx3"/>
                             </Panel>
                         </Cell>

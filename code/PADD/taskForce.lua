@@ -458,6 +458,7 @@ function updateImages()
     for i = 1, 3 do
         self.UI.setAttribute("tx" .. i, "active", build["title" .. i] and true or false)
         self.UI.setAttribute("sx" .. i, "active", build["ship" .. i] and true or false)
+        self.UI.setAttribute("title" .. i, "active", build["ship" .. i] and build["ship" .. i].titles and true or false)
     end
     local index = #build.equipment + 1
     self.UI.setAttributes("eq" .. index, {image = ASSET_ROOT .. "ui/PADD/equipment.png", color = "White"})
