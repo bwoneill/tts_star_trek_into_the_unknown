@@ -1,5 +1,5 @@
 <Defaults>
-    <Dropdown width = "60" height = "30" rectAlignment = "UpperLeft" itemHeight = "30" dropdownHeight = "30"
+    <Dropdown width = "60" height = "30" rectAlignment = "UpperLeft" itemHeight = "30" itemWidth = "30" dropdownHeight = "30"
               scrollSensitivity = "30" color = "#ce6737" onValueChanged = "valueChanged"/>
     <Button width = "110" height = "20" rectAlignment = "UpperLeft" tooltipPosition = "Below"  resizeTextMaxSize = "14" resizeTextForBestFit = "true"/>
     <Toggle width = "110" height = "30" rectAlignment = "UpperLeft" onValueChanged = "valueChanged" tooltipPosition = "Below" resizeTextForBestFit = "true"/>
