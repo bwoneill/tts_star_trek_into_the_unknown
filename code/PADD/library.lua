@@ -23,11 +23,12 @@ function initLibrary()
     self.UI.setXml(xml)
 end
 
-libraryImages = {"cardFront","cardBack", "shipBoard", "shipImage", "auxFront", "auxBack", "libraryText"}
+libraryImages = {"cardFront","cardBack", "shipBoard", "shipImage", "auxFront", "auxBack", "libraryText"} --: string[]
 typeImages = {officer = {"cardFront", "cardBack"}, equipment = {"cardFront", "cardBack"},
               ship = {"shipBoard", "shipImage"}, auxiliary = {"auxFront", "auxBack"},
               overture = {"auxFront", "auxBack"}, situation = {"auxFront", "auxBack"}, complication = {"auxFront", "auxBack"},
-              directive = {"auxFront", "auxBack"}, title = {"cardFront", "cardBack"}}
+              directive = {"auxFront", "auxBack"}, title = {"cardFront", "cardBack"}} --: table
+selected = nil --: table
 
 function librarySearch(player, text, id)
     text = cleanSearchText(text)

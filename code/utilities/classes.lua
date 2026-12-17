@@ -1,6 +1,6 @@
-gtype = {}
+gtype = {} --: table
 
-GameType = {}
+GameType = {} --: table
 
 function GameType:new(o)
     o = o or {}
@@ -18,7 +18,7 @@ function GameType:getImages()
     return nil
 end
 
-Ship = GameType:new{gtype = "ship", spawnable = true}
+Ship = GameType:new{gtype = "ship", spawnable = true} --:table
 
 function Ship:getImages()
     local path = ASSET_ROOT .. "factions/" .. self.faction .. "/ships/" .. self.short .. "/"
@@ -106,7 +106,7 @@ function Ship:getTitles()
     return results
 end
 
-Auxiliary = Ship:new()
+Auxiliary = Ship:new() --: table
 
 function Auxiliary:getImages()
     local path = ASSET_ROOT .. "factions/" .. self.faction .. "/ships/" .. self.short .. "/"
@@ -129,7 +129,7 @@ function Auxiliary:spawnObject(pos, rot)
     return card
 end
 
-Card = GameType:new{spawnable = true}
+Card = GameType:new{spawnable = true} --: table
 
 function Card:new(o)
     o = o or {}
@@ -175,9 +175,9 @@ function Card:toString()
     return result
 end
 
-Title = Card:new{gtype = "title"}
+Title = Card:new{gtype = "title"} --: table
 
-Officer = Card:new{gtype = "officer"}
+Officer = Card:new{gtype = "officer"} --: table
 
 function Officer:new(o)
     o = o or {}
@@ -219,7 +219,7 @@ function Officer:getName()
     return self.name .. (self.subtitle and ", " .. self.subtitle or "")
 end
 
-Equipment = Card:new{gtype = "equipment"}
+Equipment = Card:new{gtype = "equipment"} --: table
 
 function Equipment:getImages()
     local path = ASSET_ROOT .. "/equipment/" .. string.gsub(self.name, " ", "_")
@@ -240,7 +240,7 @@ function Equipment:toString()
     return result
 end
 
-Directive = Card:new{gtype = "directive"}
+Directive = Card:new{gtype = "directive"} --: table
 
 function Directive:getName()
     return self.names[1] .. "/" .. self.names[2]
@@ -280,7 +280,7 @@ function Directive:spawnObject(pos, rot)
     return card
 end
 
-Mission = Card:new{gtype = "mission"}
+Mission = Card:new{gtype = "mission"} --: table
 
 function Mission:spawnObject(pos, rot)
     local card = Card.spawnObject(self, pos, rot)
@@ -298,9 +298,9 @@ function Mission:getImages()
     return images
 end
 
-Overture = Mission:new{gtype = "overture"}
-Situation = Mission:new{gtype = "situation"}
-Complication = Mission:new{gtype = "complication"}
+Overture = Mission:new{gtype = "overture"} --: table
+Situation = Mission:new{gtype = "situation"} --: table
+Complication = Mission:new{gtype = "complication"} --: table
 
 function Complication:spawnObject(pos, rot)
     local card = Mission.spawnObject(self, pos, rot)
@@ -312,14 +312,14 @@ function Complication:spawnObject(pos, rot)
     return card
 end
 
-Keyword = GameType:new{gtype = "keyword"}
+Keyword = GameType:new{gtype = "keyword"} --: table
 
 function Keyword:toString()
     local result = "keyword " .. self.name .. " " .. self.text
     return result
 end
 
-Feature = GameType:new{gtype = "feature", spawnable = true}
+Feature = GameType:new{gtype = "feature", spawnable = true} --: table
 
 function Feature:spawnObject(pos, rot)
     pos = pos or Vector(0, 0, 0)
@@ -367,7 +367,7 @@ function Feature:createData()
     return data
 end
 
-Objective = Feature:new{gtype = "objective", spawnable = true}
+Objective = Feature:new{gtype = "objective", spawnable = true} --: table
 
 function Objective:spawnObject(pos, rot)
     pos = pos or Vector(0, 0, 0)

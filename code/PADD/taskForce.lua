@@ -1,10 +1,10 @@
-xml_cache = {}
-sway = {}
+xml_cache = {} --: table
+sway = {} --: table
 
-coreOfficers = {"command", "ops", "science", "spec1", "spec2"}
-allOfficers = {"command", "ops", "science", "spec1", "spec2", "trans1", "trans2", "trans3", "trans4", "trans5", "trans6"}
+coreOfficers = {"command", "ops", "science", "spec1", "spec2"} --:string[]
+allOfficers = {"command", "ops", "science", "spec1", "spec2", "trans1", "trans2", "trans3", "trans4", "trans5", "trans6"} --: string[]
 
-dirTypes = {"combat", "diplomacy", "exploration"}
+dirTypes = {"combat", "diplomacy", "exploration"} --: string[]
 
 defaultImages = {
     command = "ui/PADD/command.png",
@@ -29,21 +29,15 @@ defaultImages = {
     title1 = "ui/PADD/title.png",
     title2 = "ui/PADD/title.png",
     title3 = "ui/PADD/title.png"
-}
+} --: table
 
-panelIds = {"fPanel", "stagingPanel", "vertCardSelector", "horCardSelector", "selectShip", "fleetStaging"}
+panelIds = {"fPanel", "stagingPanel", "vertCardSelector", "horCardSelector", "selectShip", "fleetStaging"} --: string[]
 
-SAVE_VERSION = "1.1"
+SAVE_VERSION = "1.1" --: string
 
-hLayoutFormat = [[<Panel id = "hcs%i" class = "horPanel" active = "false">
-    <Image class = "horFront" image = "%s"/>
-    <Image class = "horBack" image = "%s"/>
-</Panel>]]
-
-vLayoutFormat = [[<Panel id = "vcs%i"  class = "vertPanel" active = "false">
-    <Image class = "vertFront" image = "%s"/>
-    <Image class = "vertBack" image = "%s"/>
-</Panel>]]
+build = nil --: table
+cp = 0 --: number
+fp = 0 --: number
 
 function initTaskForce()
     if not LIBRARY then
@@ -69,6 +63,14 @@ function initTaskForce()
     -- generate horizontal and vertical layouts
     local vcsXml = [[<GridLayout id = "vGridLayout" cellSize = "400 300" spacing = "10 10" colors = "Black" rectAlignment = "UpperLeft">]]
     local hcsXml = [[<GridLayout id = "hGridLayout" cellSize = "800 300" spacing = "5 5" colors = "Black" rectAlignment = "UpperLeft">]]
+    local hLayoutFormat = [[<Panel id = "hcs%i" class = "horPanel" active = "false">
+    <Image class = "horFront" image = "%s"/>
+    <Image class = "horBack" image = "%s"/>
+</Panel>]]
+    local vLayoutFormat = [[<Panel id = "vcs%i"  class = "vertPanel" active = "false">
+    <Image class = "vertFront" image = "%s"/>
+    <Image class = "vertBack" image = "%s"/>
+</Panel>]]
     for i, value in pairs(LIBRARY) do
         local obj = GameType:new(value)
         local images = obj:getImages()
@@ -153,7 +155,7 @@ end
 function selectOff(player, value, id)
     -- Build list of available officers
     local filter = (id == "command" or id == "ops" or id == "science") and id or nil
-    transfer = string.match(id, "trans") and true or false
+    local transfer = string.match(id, "trans") and true or false
     local count = 0
     for i, officer in ipairs(LIBRARY) do
         local vcs = string.format("vcs%i", i)
@@ -547,7 +549,7 @@ function logTransfer(player, value, id)
 end
 
 function reroll(player, value, id)
-    options = {math.random(6), math.random(5)}
+    local options = {math.random(6), math.random(5)}
     if options[2] >= options[1] then
         options[2] = options[2] + 1
     end

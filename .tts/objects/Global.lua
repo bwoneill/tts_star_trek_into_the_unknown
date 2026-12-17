@@ -2,20 +2,20 @@ require("utilities.classes")
 
 -- Constants: DO NOT MODIFY
 
-zoneGUIDS = {overture = "737129", situation = "da2ad6", complication = "5860dd"}
+zoneGUIDS = {overture = "737129", situation = "da2ad6", complication = "5860dd"} --: table
 
-complication_types = {"battle", "intrigue", "mystery", "politics", "study", "threat"}
+complication_types = {"battle", "intrigue", "mystery", "politics", "study", "threat"} --: string[]
 
-ROOT = "https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.1/"
-ASSET_ROOT =  ROOT .. "assets/"
-CODE_ROOT = ROOT .. "code/"
+ROOT = "https://raw.githubusercontent.com/bwoneill/tts_star_trek_into_the_unknown/v1.2.1/" --: string
+ASSET_ROOT =  ROOT .. "assets/" --: string
+CODE_ROOT = ROOT .. "code/" --: string
 
 -- Global variables
 
-FILE_CACHE = {}
-LIBRARY = {}
-CONNECTIONS = {}
-library_built = false
+FILE_CACHE = {} --: table
+LIBRARY = {} --: table
+CONNECTIONS = {} --: WebRequest[]
+library_built = false --: boolean
 
 --[[ Lua code. See documentation: https://api.tabletopsimulator.com/ --]]
 
@@ -156,7 +156,7 @@ function missionSetup(type, object)
         end
         if mission.objectives then
             for _, objective in pairs(mission.objectives) do
-                feature = Objective:new(objective)
+                local feature = Objective:new(objective)
                 for i = 1, feature.quantity do
                     feature:spawnObject(Vector(10.25 + 1.25 * i, 1, -19 - 1.25 * j))
                 end
@@ -166,7 +166,7 @@ function missionSetup(type, object)
         if mission.ships then
             for _, data in pairs(mission.ships) do
                 for name, n in pairs(data) do
-                    ship = Ship:new(ASSETS.ships[name])
+                    local ship = Ship:new(ASSETS.ships[name])
                     for i = 1, n do
                         ship:spawnObject(Vector(20 + 2 * i, 1, -15), Vector(0, 180, 0))
                     end
@@ -281,7 +281,7 @@ function spawnSystemMarkers(name)
             end
             for type, list in pairs(system.deployment) do
                 for _, entry in pairs(list) do
-                    ruler = spawnObjectData(ASSETS.tools[type])
+                    local ruler = spawnObjectData(ASSETS.tools[type])
                     ruler.setTags({"Setup"})
                     ruler.setPosition(entry.pos)
                     ruler.setRotation(entry.rot)
@@ -303,7 +303,7 @@ function drawSystemBorders()
             local points = {}
             local v = Vector(13, 0.1, 0)
             for theta = 0, 360 do
-                p = clampToBoard(pos + v) - pos
+                local p = clampToBoard(pos + v) - pos
                 table.insert(points, p:scale(Vector(1 / s.getScale().x, 1, 1/s.getScale().z)))
                 v:rotateOver("y", 1)
             end

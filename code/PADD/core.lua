@@ -1,10 +1,14 @@
-ROOT = Global.getVar("ROOT")
+ROOT = Global.getVar("ROOT") --: string
 
-ASSET_ROOT = Global.getVar("ASSET_ROOT")
+ASSET_ROOT = Global.getVar("ASSET_ROOT") --: string
 
-apps = {}
+apps = {} --: table
 
-spawnEnabled = false
+spawnEnabled = false --: boolean
+
+ASSETS = nil --: table
+
+LIBRARY = nil --: table
 
 function onLoad()
     Wait.condition(delayedStart, function() return Global.getVar("library_built") end)

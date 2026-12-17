@@ -3,14 +3,14 @@ mapURLs = {
     "Last_Star_Tonight.png", "Lower_Decks.png", "Mr_Blue_Sky.png",
     "Mystic_Mountain.png", "Nexus_ribbon.png", "Space_Clouds.jpg",
     "Space_Frost.jpg", "Starry_Knight.png", "Sword_of_Orion.png"
-}
+} --: string[]
 
 layoutURLs = {
     solitary = "solitary.png", helix = "helix.png", trinary = "trinary.png",
     empty = "empty.png", draw = "draw_system_borders.png", clear = "clear_system_borders.png"
-}
+} --: table
 
-mapsInitialized = false
+mapsInitialized = false --: boolean
 
 function maps()
     if not mapsInitialized then
@@ -70,7 +70,7 @@ function closeMaps(player, value, id)
     self.UI.setAttribute("maps", "active", false)
 end
 
-layoutIntialized = false
+layoutIntialized = false --: boolean
 
 function layout(player, value, id)
     if not layoutInitialized then
