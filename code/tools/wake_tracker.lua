@@ -80,12 +80,13 @@ function onLoad(script_state)
     setData(state)
     if state then
         if state.xml and not reset_ui then
+            state.xml = state.xml:gsub("Black", data.owner)
             self.UI.setXmlTable(state.xml)
             self.UI.setAttribute("posDrp", "value", values[data.pos])
             self.UI.setAttribute("disDrp", "value", values[data.dis])
         end
     end
-    self.UI.setAttribute("foreground", "visibility", data.owner)
+    -- self.UI.setAttribute("foreground", "visibility", data.owner)
 end
 
 function onSave()
