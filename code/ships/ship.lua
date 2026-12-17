@@ -30,7 +30,7 @@ function onLoad()
     Wait.condition(function()
         TOOLS = ASSETS.tools
         BASE_CONST = ASSETS.bases
-        shipData = default
+        shipData = ASSETS.ships[default]
         local state = JSON.decode(self.script_state)
         if state and not ignore_save then
             saveData = state
@@ -778,4 +778,4 @@ function getCloakOffset(pos)
     end
 end
 
--- build 1.2.1.01
+-- build 1.2.1.02
