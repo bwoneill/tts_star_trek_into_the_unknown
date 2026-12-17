@@ -26,35 +26,38 @@ COMPOUND_ARCS = {
     port = {"aft_port", "fore_port"}
 }
 
-function onLoad(script_state)
-    ASSETS = Global.getTable("ASSETS")
-    default = ASSETS.ships[default]
-    TOOLS = ASSETS.tools
-    BASE_CONST = ASSETS.bases
-    shipData = default
-    local state = JSON.decode(script_state)
-    if state and not ignore_save then
-        saveData = state
-        if saveData.detached then
-            self.UI.setAttributes("saucerSeparation", {onClick = "reattach", text = "Reattach"})
-            swapElements(shipData, shipData.alternate)
-        end
-        local xml = self.UI.getXmlTable()
-        if saveData.UI_state and xml then
-            for name, active in pairs(saveData.UI_state) do
-                if xml[name] and xml[name].attributes then
-                    xml[name].attributes.active = active
+function onLoad()
+    Wait.condition(function()
+        TOOLS = ASSETS.tools
+        BASE_CONST = ASSETS.bases
+        shipData = default
+        local state = JSON.decode(self.script_state)
+        if state and not ignore_save then
+            saveData = state
+            if saveData.detached then
+                self.UI.setAttributes("saucerSeparation", {onClick = "reattach", text = "Reattach"})
+                swapElements(shipData, shipData.alternate)
+            end
+            local xml = self.UI.getXmlTable()
+            if saveData.UI_state and xml then
+                for name, active in pairs(saveData.UI_state) do
+                    if xml[name] and xml[name].attributes then
+                        xml[name].attributes.active = active
+                    end
+                end
+                if #xml > 0 then
+                    self.UI.setXmlTable(xml)
                 end
             end
-            if #xml > 0 then
-                self.UI.setXmlTable(xml)
+            local ship = getObjectFromGUID(saveData.shipGUID)
+            if ship then
+                setShipContextMenu()
             end
         end
-        local ship = getObjectFromGUID(saveData.shipGUID)
-        if ship then
-            setShipContextMenu()
-        end
-    end
+    end, function ()
+        ASSETS = Global.getTable("ASSETS")
+        return ASSETS and true or false
+    end)
 end
 
 function onSave()
@@ -775,4 +778,4 @@ function getCloakOffset(pos)
     end
 end
 
--- build 1.1.1.04
+-- build 1.2.1.01
